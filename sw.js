@@ -1,8 +1,10 @@
 // 혜택체크 오프라인 지원: 네트워크 우선, 끊기면 저장본 사용
-const CACHE = 'deal-glance-v1';
-const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'hyetaek-check-v4';
+const FILES = ['./', './index.html', './data.json', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); self.skipWaiting(); });
-self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
@@ -11,6 +13,6 @@ self.addEventListener('fetch', (e) => {
         const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy));
       }
       return res;
-    }).catch(() => caches.match(e.request).then((r) => r || caches.match('./index.html')))
+    }).catch(() => caches.match(e.request, {ignoreSearch: true}).then((r) => r || caches.match('./index.html')))
   );
 });

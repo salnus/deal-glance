@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F6F8">
+<title>혜택체크 · 매장 할인 조회 앱 프로토타입</title>
+<meta name="description" content="매장에 가기 전, 받을 수 있는 멤버십·통신사·카드·학생 할인을 미리 확인하는 앱 프로토타입">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D43D1F'/%3E%3Ccircle cx='22' cy='22' r='6' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='42' cy='42' r='6' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M46 16L18 48' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#F5F6F8;color:#15171C;font-family:'Noto Sans KR',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{background:#F5F6F8;height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+#app::-webkit-scrollbar{display:none}
+.page{min-height:100dvh}
+.intro{display:none}
+@media (min-width:900px){
+ html,body{background:#ECEDF0}
+ .page{display:flex;align-items:center;justify-content:center;gap:72px;padding:40px 48px;max-width:1240px;margin:0 auto}
+ .intro{display:flex;flex-direction:column;gap:28px;flex:1 1 460px;max-width:520px}
+ .phone{flex:none;width:410px;height:min(864px,calc(100dvh - 48px));padding:10px;border-radius:52px;background:#15171C;box-shadow:0 30px 60px -20px rgba(21,23,28,.35)}
+ #app{height:100%;border-radius:42px}
+}
+.i-eyebrow{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#C93A1E}
+.i-logo{width:36px;height:36px;border-radius:10px;background:#D43D1F;display:flex;align-items:center;justify-content:center}
+.intro h2{margin:0;font-size:40px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+.i-lead{margin:0;font-size:17px;line-height:1.7;color:#3B404A}
+.i-box{background:#fff;border:1px solid #E4E6EB;border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.i-box h3{margin:0;font-size:13px;font-weight:800;color:#5B616E;letter-spacing:.04em}
+.i-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.i-flow span{padding:7px 12px;border-radius:999px;background:#F5F6F8}
+.i-flow i{font-style:normal;color:#8A909B}
+.i-demos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.i-demo{display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px 14px;border:1px solid #E4E6EB;border-radius:12px;background:#F7F8FA;min-height:44px}
+.i-demo:hover{border-color:#D43D1F;background:#FDECE8}
+.i-demo b{font-size:14px}.i-demo span{font-size:12px;color:#5B616E}
+.i-note{font-size:12px;line-height:1.6;color:#5B616E;margin:0}
+.pad{padding:28px 20px 32px;display:flex;flex-direction:column;gap:16px}
+.brand{font-size:13px;font-weight:700;color:#C93A1E}
+h1{margin:4px 0 0;font-size:24px;line-height:1.35;font-weight:800}
+.search{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;background:#fff;border:1.5px solid #15171C;border-radius:14px}
+.search input{flex:1;border:0;outline:none;font:inherit;font-size:16px;background:transparent;min-width:0}
+.cats{display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid #DADDE3;background:#fff}
+.cat.on{background:#15171C;border-color:#15171C;color:#fff}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.muted{font-size:12px;color:#5B616E}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 14px;background:#fff;border:1px solid #E4E6EB;border-radius:14px;text-align:left}
+.ini{width:40px;height:40px;flex:none;border-radius:12px;background:#EEF0F3;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#3B404A}
+.nm{font-size:16px;font-weight:700}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.chip{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px}
+.live{flex:none;font-size:12px;font-weight:700;color:#B8361B}
+.top{position:sticky;top:0;z-index:2;background:#F5F6F8;padding:12px 12px 0}
+.hdr{display:flex;align-items:center;gap:8px}
+.back{width:44px;height:44px;border:0;background:transparent;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.prog{display:flex;gap:6px;padding:8px 8px 12px}
+.prog div{flex:1;display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;color:#5B616E}
+.prog i{display:block;height:4px;border-radius:2px;background:#DADDE3;transition:background .3s}
+.prog .on{color:#15171C}.prog .on i{background:#D43D1F}
+.body{padding:4px 20px 32px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border:1px solid #E4E6EB;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.card.new{animation:up .35s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.lab{font-size:12px;font-weight:700;color:#C93A1E}
+.big{font-size:18px;font-weight:800;line-height:1.4}
+.ev{display:flex;gap:10px;align-items:flex-start;padding:12px;background:#F7F8FA;border-radius:12px}
+.ev.off{opacity:.55}
+.num{flex:none;width:22px;height:22px;border-radius:50%;background:#15171C;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.evt{font-size:13px;line-height:1.55;font-weight:500}
+.tabs{display:grid;gap:4px;padding:4px;background:#EEF0F3;border-radius:12px}
+.tab{height:36px;border:0;border-radius:9px;font-size:13px;font-weight:700;background:transparent;color:#5B616E}
+.perk{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px}
+.perk .chip{background:#fff;flex:none}
+.perk div{font-size:13px;line-height:1.6;color:#2A2E36}
+.btn{height:50px;border:0;border-radius:14px;background:#15171C;color:#fff;font-size:15px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ans{height:50px;border-radius:14px;font-size:15px;font-weight:700;border:1.5px solid #DADDE3;background:#fff}
+.ans.on{background:#15171C;border-color:#15171C;color:#fff}
+.dark{background:#15171C;color:#fff;border-color:#15171C}
+.dark .lab{color:#FFB29F}
+.step{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.55}
+.step b{flex:none;width:26px;height:26px;border-radius:50%;background:#FDECE8;color:#B8361B;font-size:13px;display:flex;align-items:center;justify-content:center}
+.applink{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 14px;border-radius:12px;background:#F5F6F8;font-size:14px;font-weight:700}
+.applink.first{background:#D43D1F;color:#fff}
+.foot{font-size:11px;line-height:1.5;color:#5B616E;text-align:center}
+.empty{padding:24px 16px;text-align:center;font-size:14px;color:#5B616E;background:#fff;border-radius:14px}
+</style>
+</head>
+<body>
+<div class="page">
+<section class="intro" aria-label="서비스 소개">
+  <div class="i-eyebrow"><span class="i-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path d="M18 6L6 18"/></svg></span>혜택체크 · 앱 프로토타입</div>
+  <h2>결제창에 뜨는 할인,<br>가기 전에 미리 챙기세요</h2>
+  <p class="i-lead">다이소·올리브영·카페에서 결제할 때 멤버십 할인이 먼저 뜨지만, 어디서 어떻게 가입하는지 몰라 그냥 결제하는 경우가 많습니다. 혜택체크는 갈 매장을 고르면 지금 받을 수 있는 할인과 가입 방법을 순서대로 알려줍니다.</p>
+  <div class="i-box">
+    <h3>사용 흐름</h3>
+    <div class="i-flow"><span>매장 검색</span><i>→</i><span>12월 할인 행사</span><i>→</i><span>계정 있나요?</span><i>→</i><span>적립 방법 / 가입 안내</span></div>
+  </div>
+  <div class="i-box">
+    <h3>바로 체험해 보기</h3>
+    <div class="i-demos">
+      <button class="i-demo" data-act="demo" data-id="starbucks|1|학생"><b>스타벅스</b><span>대학생 할인 확인</span></button>
+      <button class="i-demo" data-act="demo" data-id="daiso|3|no"><b>다이소</b><span>멤버십 가입 안내</span></button>
+      <button class="i-demo" data-act="demo" data-id="cgv|1|통신사"><b>CGV</b><span>통신사 할인 비교</span></button>
+      <button class="i-demo" data-act="demo" data-id="oliveyoung|3|yes"><b>올리브영</b><span>키오스크 적립 방법</span></button>
+    </div>
+    <p class="i-note">오른쪽 휴대폰 화면을 직접 눌러도 됩니다. 매장 검색, 업종별 보기, 혜택 탭, 뒤로가기가 모두 동작합니다.</p>
+  </div>
+  <p class="i-note">수록 매장 19곳 · 2026년 12월 직접 조사한 행사·적립·제휴카드·통신사·학생 혜택 기준이며, 행사 진행 여부는 조사 기준일(2026.12.10) 기준으로 표시됩니다. 실제 혜택은 매장·기간별로 달라질 수 있습니다.</p>
+</section>
+<div class="phone"><div id="app"></div></div>
+</div>
+<script>
+const STORES = [{"id": "oliveyoung", "name": "올리브영", "cat": "뷰티", "program": "CJ ONE 멤버십", "app": "올리브영 앱", "events": [{"text": "12월 겨울 올영세일 (11.29~12.05 대규모 정기 세일)", "end": [12, 5]}, {"text": "올리브 데이 (매월 25~27일 멤버십 등급별 추가 할인 쿠폰)", "end": null}, {"text": "오늘의 특가(오특) & 12월 올영픽 브랜드 기획전", "end": null}], "perks": [{"k": "적립", "text": "CJ ONE 포인트 적립 (등급별 0.5~1%)"}, {"k": "카드", "text": "제휴 신용카드 청구할인 및 간편결제(카카오·네이버페이) 프로모션"}, {"k": "통신사", "text": "U+멤버십 등급별 할인/적립(일부 매장)"}, {"k": "학생", "text": "올리브 Hi-TEEN(만 14~19세) 수능/학생 전용 쿠폰(11.20~12.31)"}], "how": "결제 시 올리브영 앱 내 CJ ONE 멤버십 바코드 스캔 (온라인몰 자동 적립)", "stores": ["올리브영 앱", "올리브영 공식 온라인몰 사이트"]}, {"id": "daiso", "name": "다이소", "cat": "생활용품", "program": "다이소 멤버십", "app": "다이소 앱", "events": [{"text": "2026 다이소몰 연말결산 기획전 (12월 시즌·연말 정리 특가)", "end": null}, {"text": "크리스마스·연말 홈파티 용품 기획전", "end": null}, {"text": "12월 <다이소 삼성카드> 리뉴얼 프로모션 & <다이소엔로카> 제휴 이벤트", "end": null}], "perks": [{"k": "적립", "text": "다이소 멤버십 포인트 적립 (결제 금액의 0.1%, 온라인몰 등급별 추가 적립)"}, {"k": "카드", "text": "다이소 삼성카드, 다이소엔로카(롯데카드) 청구할인·캐시백 및 신한·현대카드 포인트 결제"}], "how": "매장 결제 전 다이소 앱 QR/바코드 스캔 또는 포스(POS)기 휴대폰 번호 입력", "stores": ["다이소 앱", "다이소몰 공식 사이트"]}, {"id": "hollys", "name": "할리스", "cat": "카페", "program": "할리스 멤버십", "app": "할리스 앱", "events": [{"text": "12월 겨울 딸기 시즌 메뉴 출시 기념 크라운 더블적립 (12.02~12.15)", "end": [12, 15]}, {"text": "할리스 멤버십 회원을 위한 12월의 선물 이벤트 (12.01~12.31)", "end": [12, 31]}, {"text": "HOLLYS PASS 구독(월 9,900원, 매일 아메리카노 1잔·할인) 및 콜라보 MD 한정판 판매", "end": null}], "perks": [{"k": "적립", "text": "할리스 멤버십 크라운 적립 (제조음료 1잔당 1개, 12개 적립 시 무료 음료 쿠폰)"}, {"k": "카드", "text": "모빌카드 10% 즉시 할인 및 삼성·현대카드 포인트 차감 결제"}], "how": "스마트오더 주문 시 자동 적립 또는 매장 결제 시 할리스 앱 멤버십 바코드 제시", "stores": ["할리스 앱", "할리스 공식 홈페이지"]}, {"id": "gs25", "name": "GS25", "cat": "편의점", "program": "GS ALL 멤버십", "app": "우리동네GS 앱", "events": [{"text": "대한민국 대표세일 '초특갓세일' (12월 1+1·2+1 및 생필품 특가)", "end": null}, {"text": "크리스마스 가성비 케이크 사전예약 & 와인25플러스 12월 이달의 할인 와인", "end": null}, {"text": "GS ALL 멤버십 인기 품목 특가 & 12월 GS Pay 결제 혜택 모음", "end": null}], "perks": [{"k": "적립", "text": "GS ALL 포인트 적립 (기본 0.1%, GS Pay 결제 시 추가 적립)"}, {"k": "카드", "text": "행사 상품 결제 시 제휴 카드(삼성·신한·KB·우리 등) 즉시 할인"}, {"k": "통신사", "text": "KT 멤버십·U+멤버십 등급별 5~10% 할인 및 T 멤버십 제휴 혜택"}], "how": "우리동네GS 앱 내 멤버십 QR코드/바코드 스캔 후 결제", "stores": ["우리동네GS 앱"]}, {"id": "cu", "name": "CU", "cat": "편의점", "program": "CU 멤버십", "app": "포켓CU 앱", "events": [{"text": "15일까지 쓔퍼세일 (12.01~12.15 주요 먹거리·생필품 특가)", "end": [12, 15]}, {"text": "12월 아이스크림 기획전 및 1+1·2+1 월간 행사", "end": null}, {"text": "12월 연말 와인축제 및 크리스마스 홈파티 기획전", "end": null}], "perks": [{"k": "적립", "text": "CU 멤버십 포인트 적립 (등급별 0.5~2%)"}, {"k": "카드", "text": "CU Npay카드·제휴 신용카드(삼성·신한·하나 등) 결제 할인"}, {"k": "통신사", "text": "T 멤버십 등급별 1,000원당 50~100원 할인/적립"}], "how": "포켓CU 앱 내 CU 멤버십 QR코드 스캔 또는 계산대 휴대폰 번호 입력", "stores": ["포켓CU 앱"]}, {"id": "seven", "name": "세븐일레븐", "cat": "편의점", "program": "세븐일레븐 · L.POINT", "app": "세븐앱", "events": [{"text": "세세세일 (12.01~12.15 진행, 카카오페이 결제 시 10% 추가 할인)", "end": [12, 15]}, {"text": "12월 연말 와인·샴페인 30% 할인 기획전", "end": null}, {"text": "12월 1+1·2+1 증정 행사 및 크리스마스 시즌 한정 상품 할인", "end": null}], "perks": [{"k": "적립", "text": "세븐일레븐 포인트 & L.POINT(엘포인트) 적립 (0.1~0.5%)"}, {"k": "카드", "text": "제휴 카드(롯데·삼성·우리카드 등) 행사 품목 즉시 할인"}, {"k": "통신사", "text": "T 멤버십·U+멤버십 등급별 제휴 할인"}], "how": "세븐앱의 통합 바코드 또는 L.POINT 앱 바코드 스캔 후 결제", "stores": ["세븐앱", "L.POINT 앱"]}, {"id": "starbucks", "name": "스타벅스", "cat": "카페", "program": "스타벅스 리워드", "app": "스타벅스 앱", "events": [{"text": "스타벅스 연말결산, GOODBYE 2026 (12.09~12.22 참여 시 전용 혜택 및 쿠폰 제공)", "end": [12, 22]}, {"text": "선착순 별★ 1개 아메리카노 쿠폰 교환 (12.09~12.15) & 원 모어 커피 60% 할인", "end": [12, 15]}, {"text": "2026 겨울 e-프리퀀시 (~12.31) 및 제휴카드 12월 혜택", "end": [12, 31]}], "perks": [{"k": "적립", "text": "스타벅스 리워드 별★ 적립 (스타벅스 카드·계좌 간편결제 시 적립)"}, {"k": "카드", "text": "스타벅스 신한카드, 삼성카드, 스타트래블 우리카드 12월 청구할인·별 적립"}, {"k": "통신사", "text": "KT 멤버십 사이즈업/아메리카노 무료(VIP), U+ VIP콕, T 우주패스"}, {"k": "학생", "text": "대학생(Campus Buddy) 카카오톡 톡학생증 인증 시 매주 월요일 30% 할인"}], "how": "스타벅스 앱 사이렌 오더 주문 또는 매장 결제 시 앱 바코드 스캔", "stores": ["스타벅스 앱"]}, {"id": "mega", "name": "메가MGC커피", "cat": "카페", "program": "메가MGC커피 멤버십", "app": "메가MGC커피 앱", "events": [{"text": "12월 메가MGC커피 X 신한 SOL페이 적립 이벤트 (11.30~12.31)", "end": [12, 31]}, {"text": "12월 겨울 시즌 신메뉴 및 세트 할인 프로모션", "end": null}, {"text": "메가오더 전용 스탬프·쿠폰 이벤트 및 제휴 페이 할인", "end": null}], "perks": [{"k": "적립", "text": "메가MGC커피 스탬프 적립 (제조음료 1잔당 1개, 10개 적립 시 아메리카노 무료 쿠폰)"}, {"k": "카드", "text": "신한 SOL페이·슈퍼SOL 오프라인 결제 시 마이신한포인트 적립, 카카오페이·네이버페이 프로모션"}], "how": "메가오더 주문 시 자동 적립 또는 매장 키오스크/카운터에서 앱 바코드 스캔·휴대폰 번호 입력", "stores": ["메가MGC커피 앱"]}, {"id": "twosome", "name": "투썸플레이스", "cat": "카페", "program": "투썸하트 멤버십", "app": "투썸하트 앱", "events": [{"text": "2026 홀리데이 시즌 케이크 사전예약 프로모션 (최대 9천원 쿠폰·제휴 할인 혜택)", "end": null}, {"text": "홀리데이 케이크 2차 라인업 출시 기념 앱 쿠폰 이벤트 (12.01~)", "end": null}, {"text": "12월 겨울 시즌 음료·디저트 페어링 할인 및 T 멤버십/현대카드 프로모션", "end": null}], "perks": [{"k": "적립", "text": "투썸하트 멤버십 하트 적립 (결제 금액 기준 적립, 등급별 무료 음료 쿠폰)"}, {"k": "카드", "text": "현대카드 M포인트 사용 및 제휴 신용카드 청구할인"}, {"k": "통신사", "text": "T 멤버십·KT 멤버십·U+멤버십 제휴 할인/적립(프로모션 기간별 운영)"}], "how": "투썸하트 앱 투썸오더 주문 또는 결제 시 앱 내 멤버십 바코드 스캔", "stores": ["투썸하트 앱", "투썸플레이스 공식 사이트"]}, {"id": "ediya", "name": "이디야커피", "cat": "카페", "program": "이디야 멤버스", "app": "이디야 멤버스 앱", "events": [{"text": "12월 멤버십 등급 할인쿠폰 개편 프로모션 (12.01~ 앱 주문 아메리카노·푸드 할인)", "end": null}, {"text": "겨울 시즌 음료 및 베이커리·디저트 콤보 할인 이벤트", "end": null}, {"text": "12월 제휴 간편결제(카카오·네이버·토스페이) 및 배달앱 프로모션", "end": null}], "perks": [{"k": "적립", "text": "이디야 멤버스 스탬프 적립 (제조음료 1잔당 1개, 12개 적립 시 아메리카노 교환권)"}, {"k": "카드", "text": "제휴 카드 청구할인 및 간편결제 포인트 적립·즉시할인"}, {"k": "통신사", "text": "LG U+ VIP콕 및 제휴 멤버십 쿠폰 혜택"}], "how": "이디야 멤버스 앱 주문(이디야오더) 또는 매장 결제 시 앱 바코드 스캔", "stores": ["이디야 멤버스 앱"]}, {"id": "baskin", "name": "배스킨라빈스", "cat": "디저트", "program": "해피포인트", "app": "배스킨라빈스 앱", "events": [{"text": "크리스마스 아이스크림 케이크 사전예약 최대 42% 혜택 (11.19~12.15, 해피오더·배라 앱)", "end": [12, 15]}, {"text": "12월 이달의 맛(이달의 케이크·음료) 출시 기념 할인 및 31데이 패밀리 사이즈업", "end": null}, {"text": "배라 40주년 X 무신사 행운권 이벤트 (11.19~12.15) 및 니키 자이언트베어 굿즈 예약", "end": [12, 15]}], "perks": [{"k": "적립", "text": "해피포인트 적립 (결제 금액의 0.1~5%, 제휴 행사별 차등)"}, {"k": "카드", "text": "현대카드 M포인트, 삼성·신한카드 제휴 할인 및 해피페이 혜택"}, {"k": "통신사", "text": "T 멤버십 싱글레귤러·파인트 할인/적립, KT·U+ VIP 제휴 쿠폰"}], "how": "배라 앱 또는 해피포인트 앱 바코드 스캔 후 결제 (해피오더 주문 시 자동 적립)", "stores": ["배스킨라빈스 앱", "해피포인트 앱", "해피오더 앱"]}, {"id": "paris", "name": "파리바게뜨", "cat": "베이커리", "program": "해피포인트", "app": "파바앱", "events": [{"text": "2026 홀리데이 케이크 사전예약 최대 30% 혜택 (12.08~12.23, 파바앱 최대 30%·제휴채널 20%)", "end": [12, 23]}, {"text": "12월 파바의 특별한 혜택 (겨울 시즌 신제품 및 베이커리 쿠폰팩)", "end": null}, {"text": "KT 멤버십 달달혜택 (11.30~12.31, 1만원 이상 구매 시 4천원 할인)", "end": [12, 31]}], "perks": [{"k": "적립", "text": "해피포인트 적립 (0.1~5%, 단 통신사 할인과 중복 불가)"}, {"k": "카드", "text": "제휴 신용카드(삼성·신한·우리·현대 등) 결제 시 10~20% 할인 또는 포인트 차감"}, {"k": "통신사", "text": "T 멤버십·KT 멤버십·U+멤버십 등급별 1,000원당 50~100원 할인"}], "how": "파바앱 또는 해피포인트 앱 멤버십 바코드 스캔 후 결제", "stores": ["파바앱", "해피포인트 앱", "파리바게뜨 공식 사이트"]}, {"id": "tous", "name": "뚜레쥬르", "cat": "베이커리", "program": "CJ ONE 멤버십", "app": "뚜레쥬르 앱", "events": [{"text": "2026 홀리데이 케이크 사전예약 최대 30% 할인 (11.11~12.22, 픽업 12.18~12.25)", "end": [12, 22]}, {"text": "홀리데이 스트로베리 퀸·블랙 퀸 예약 시 한정판 클리커 2,800원 구매 혜택 (~12.12)", "end": [12, 12]}, {"text": "30만원 이상 단체 구매 5% 추가 할인 (~12.18) 및 매월 18일 SKT T day 혜택", "end": [12, 18]}], "perks": [{"k": "적립", "text": "CJ ONE 포인트 적립 (0.5%, 통신사 할인과 중복 적용 불가)"}, {"k": "카드", "text": "현대카드 M포인트 50% 사용, 삼성·신한·하나카드 제휴 할인"}, {"k": "통신사", "text": "T 멤버십·KT 멤버십·U+멤버십 등급별 5~15% 할인"}], "how": "뚜레쥬르 앱 또는 CJ ONE 앱 바코드 스캔 후 결제", "stores": ["뚜레쥬르 앱", "CJ ONE 앱", "뚜레쥬르 공식 사이트"]}, {"id": "cgv", "name": "CGV", "cat": "영화관", "program": "CJ ONE 멤버십", "app": "CGV 앱", "events": [{"text": "2026 영화관람 6천원 할인권 2차 자동 지급 (온라인 회원 쿠폰함 선착순 사용)", "end": null}, {"text": "12월 문화가 있는 날 할인 (12.09 & 12.30, 17~21시 2D 영화 1만원·할인권 중복 시 최저 1천원)", "end": null}, {"text": "연말 블록버스터 개봉 기념 매점 콤보 할인 및 무비패스 특가전", "end": null}], "perks": [{"k": "적립", "text": "CJ ONE 포인트 적립 (유료 결제 금액의 3~5%, VIP 등급별 차등)"}, {"k": "카드", "text": "영화 할인 특화 신용카드(현대·삼성·신한·KB국민 등) 3,000~6,000원 즉시·청구할인"}, {"k": "통신사", "text": "T 멤버십·KT 멤버십·U+멤버십 무료 예매(VIP) 또는 1,000~4,000원 할인"}, {"k": "학생", "text": "청소년(만 13~18세) 상시 우대 관람가 및 수능 수험생 특별 할인 프로모션"}], "how": "CGV 앱/웹 로그인 예매 시 자동 적립, 현장 발권 시 CJ ONE 바코드 스캔", "stores": ["CGV 앱", "CGV 공식 사이트"]}, {"id": "lottecinema", "name": "롯데시네마", "cat": "영화관", "program": "L.POINT", "app": "롯데시네마 앱", "events": [{"text": "2026 영화관람 6천원 할인권 2차 자동 지급 (쿠폰함 지급, 조조·문화의 날 중복 가능)", "end": null}, {"text": "12월 문화가 있는 날 (12.09 & 12.30, 17~21시 일반 2D 성인 1만원·청소년 8천원)", "end": null}, {"text": "12월 연말 무비싸다구 선착순 쿠폰 및 스위트샵 팝콘·음료 할인 프로모션", "end": null}], "perks": [{"k": "적립", "text": "L.POINT(엘포인트) 적립 (결제 금액의 0.1~0.5% 및 VIP 승급 금액 누적)"}, {"k": "카드", "text": "롯데·삼성·신한·현대카드 제휴 영화 할인 (현장/온라인 예매 시 최대 5,000원 할인)"}, {"k": "통신사", "text": "KT 멤버십·U+멤버십 영화 예매 할인 및 VIP 무료 예매"}, {"k": "학생", "text": "청소년(만 13~18세) 우대 요금 및 수험생·학생증 인증 콤보/티켓 할인"}], "how": "롯데시네마 앱/웹 예매 시 자동 적립 또는 현장 키오스크 L.POINT 바코드 스캔", "stores": ["롯데시네마 앱", "롯데시네마 공식 사이트"]}, {"id": "megabox", "name": "메가박스", "cat": "영화관", "program": "메가박스 멤버십", "app": "메가박스 앱", "events": [{"text": "2026 영화관람 6천원 할인권 2차 자동 지급 (온라인 회원 쿠폰함 지급, 최소 부담 1천원)", "end": null}, {"text": "12월 문화가 있는 날 (12.09 & 12.30, 17~21시 2D 영화 성인 1만원·청소년 8천원)", "end": null}, {"text": "12월 메가박스 빵원티켓 플러스 및 겨울 시즌 굿즈·오리지널 티켓 증정 이벤트", "end": null}], "perks": [{"k": "적립", "text": "메가박스 멤버십 포인트 적립 (티켓 결제 금액의 5~10%, 매점 2%)"}, {"k": "카드", "text": "제휴 신용카드(중앙·신한·삼성·현대·우리카드 등) 예매 할인 및 포인트 결제"}, {"k": "통신사", "text": "T 멤버십·KT 멤버십·U+멤버십 예매 할인 및 VIP 무료 관람"}, {"k": "학생", "text": "청소년(만 13~18세) 우대 관람가 및 10대·수험생 전용 쿠폰팩"}], "how": "메가박스 앱/웹 로그인 예매 시 자동 적립 또는 현장 발권 시 앱 멤버십 바코드 스캔", "stores": ["메가박스 앱", "메가박스 공식 사이트"]}, {"id": "lotteria", "name": "롯데리아", "cat": "패스트푸드", "program": "L.POINT · 롯데잇츠", "app": "롯데잇츠 앱", "events": [{"text": "12월 새우 베이컨2 콤보팩 30% 할인 프로모션", "end": null}, {"text": "12월 롯데잇츠 회원 전용 더블 데리버거 콤보 할인 및 쿠폰팩", "end": null}, {"text": "한정판 키캡 키링 굿즈 프로모션 및 리아데이(매월 특정일 인기 버거 할인)", "end": null}], "perks": [{"k": "적립", "text": "L.POINT(엘포인트) 적립 (결제 금액의 0.1~0.5%) & 롯데잇츠 잇츠마일 적립"}, {"k": "카드", "text": "롯데카드·삼성카드·현대카드 M포인트 사용 및 제휴 페이 할인"}, {"k": "통신사", "text": "T 멤버십·KT 멤버십·U+멤버십 제휴 할인 쿠폰(프로모션별 운영)"}], "how": "롯데잇츠 앱 주문 시 자동 적립 또는 매장 키오스크에서 L.POINT 바코드 스캔", "stores": ["롯데잇츠(LOTTE EATZ) 앱", "L.POINT 앱"]}, {"id": "mcd", "name": "맥도날드", "cat": "패스트푸드", "program": "마이 맥도날드 리워드", "app": "맥도날드 앱", "events": [{"text": "연말연시 시즌 한정 메뉴 '행운버거' 출시 및 구매 시 1개당 100원 기부 캠페인", "end": null}, {"text": "맥도날드 앱 12월 매일 1회 전용 할인 쿠폰팩 (빅맥·맥스파이시·맥모닝·디저트 할인)", "end": null}, {"text": "해피 스낵(Happy Snack) 겨울 시즌 인기 스낵·음료 하루 종일 할인가 제공", "end": null}], "perks": [{"k": "적립", "text": "마이 맥도날드 리워드 포인트 적립 (결제 금액 100원당 5포인트 적립, 메뉴 교환)"}, {"k": "카드", "text": "신한·삼성·KB국민카드 및 카카오페이·토스페이 결제 할인 프로모션"}, {"k": "학생", "text": "맥도날드 앱 전용 스낵·버거 할인 쿠폰으로 학생·1인 가성비 이용 가능"}], "how": "매장 키오스크/카운터 주문 전 맥도날드 앱 내 리워드 QR코드(4자리 코드) 스캔", "stores": ["맥도날드 앱"]}, {"id": "bk", "name": "버거킹", "cat": "패스트푸드", "program": "버거킹 멤버십", "app": "버거킹 앱", "events": [{"text": "26년 12월 와퍼주니어(와주) 2,900원 특가 프로모션", "end": null}, {"text": "26년 12월 딜리버리 전용 메뉴 할인 및 2팩·세트 할인 이벤트", "end": null}, {"text": "버거킹 앱 12월 주간 쿠폰팩 (와퍼·불고기와퍼·사이드 1+1 및 최대 40% 할인)", "end": null}], "perks": [{"k": "적립", "text": "버거킹 멤버십 스탬프/포인트 적립 (등급별 웰컴·생일·무료 세트 쿠폰 제공)"}, {"k": "카드", "text": "카카오페이·네이버페이·페이코 및 제휴 카드 청구할인 프로모션"}, {"k": "학생", "text": "버거킹 앱 쿠폰(1+1, 단품 가격 세트업) 상시 제공으로 학생 할인 효과"}], "how": "버거킹 앱 킹오더 주문 시 자동 적립 또는 키오스크에서 앱 멤버십 바코드 스캔", "stores": ["버거킹 앱", "버거킹 공식 사이트"]}];
+const KIND = {'적립':['#E8F0FD','#1D53B8'],'카드':['#E7F5EE','#146C43'],'통신사':['#F0EBFB','#5B34AE'],'학생':['#FFF3DC','#8A5300']};
+const ORDER = ['통신사','카드','학생','적립'];
+const S = {store:null, step:1, account:null, tab:null, expanded:false, query:'', cat:'전체', fresh:null};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TODAY = 1210; // 조사 기준일 2026.12.10 기준으로 행사 진행 여부 표시
+function evStatus(e){
+  if(!e.end) return {t:'12월 진행', off:false};
+  const v = e.end[0]*100 + e.end[1];
+  return v < TODAY ? {t:'종료됨', off:true} : {t:'진행 중 · ~' + e.end[0] + '.' + String(e.end[1]).padStart(2,'0'), off:false};
+}
+const ICON_BACK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15171C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const ICON_CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+const ICON_DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const ICON_SEARCH = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15171C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+
+function listHTML(){
+  const q = S.query.trim().toLowerCase();
+  const list = STORES.filter((s) => (S.cat==='전체' || s.cat===S.cat) && (!q || s.name.toLowerCase().includes(q) || s.cat.includes(q)));
+  if(!list.length) return '<div class="empty">아직 등록되지 않은 매장이에요.</div>';
+  return list.map((s) => {
+    const kinds = ORDER.filter((k) => k!=='적립' && s.perks.some((p) => p.k===k));
+    const live = s.events.filter((e) => !evStatus(e).off).length;
+    const chips = '<span class="chip" style="background:#EEF0F3;color:#3B404A">'+esc(s.cat)+'</span>' + kinds.map((k) => '<span class="chip" style="background:'+KIND[k][0]+';color:'+KIND[k][1]+'">'+k+'</span>').join('');
+    return '<button class="item" data-act="open" data-id="'+s.id+'"><span class="ini">'+esc(s.name[0])+'</span><span style="flex:1;min-width:0"><span class="nm">'+esc(s.name)+'</span><span class="chips">'+chips+'</span></span><span class="live">행사 '+live+'개</span></button>';
+  }).join('') + '';
+}
+function searchHTML(){
+  const cats = ['전체'].concat(STORES.map((s) => s.cat).filter((c,i,a) => a.indexOf(c)===i));
+  return '<div class="pad"><div><div class="brand">혜택체크</div><h1>어디 가세요?<br>받을 수 있는 할인부터 확인해요</h1></div>'
+   + '<label class="search">'+ICON_SEARCH+'<input id="q" type="search" placeholder="매장 이름 검색 (예: 올리브영)" aria-label="매장 검색" value="'+esc(S.query)+'"></label>'
+   + '<div class="cats">'+cats.map((c) => '<button class="cat'+(c===S.cat?' on':'')+'" data-act="cat" data-id="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
+   + '<div class="row"><b style="font-size:14px">매장 목록</b><span class="muted">'+STORES.length+'곳 · 2026년 12월 기준</span></div>'
+   + '<div class="list" id="list">'+listHTML()+'</div></div>';
+}
+function detailHTML(){
+  const s = STORES.find((x) => x.id===S.store);
+  const kinds = ORDER.filter((k) => s.perks.some((p) => p.k===k));
+  const tab = kinds.includes(S.tab) ? S.tab : kinds[0];
+  const evs = s.events.map((e,i) => { const st = evStatus(e); return '<div class="ev'+(st.off?' off':'')+'"><span class="num">'+(i+1)+'</span><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><div class="evt">'+esc(e.text)+'</div><span class="chip" style="align-self:flex-start;background:'+(st.off?'#EEF0F3':'#FDECE8')+';color:'+(st.off?'#5B616E':'#B8361B')+'">'+st.t+'</span></div></div>'; }).join('');
+  const liveN = s.events.filter((e) => !evStatus(e).off).length;
+  const extra = kinds.filter((k) => k==='통신사' || k==='학생');
+  const headline = '행사 '+liveN+'개 진행 중' + (extra.length ? ' · '+extra.join('·')+' 혜택' : '');
+  const labels = ['할인 확인','계정 확인', S.account==='yes' ? '적립 방법' : '가입 방법'];
+  let h = '<div class="top"><div class="hdr"><button class="back" data-act="back" aria-label="검색으로 돌아가기">'+ICON_BACK+'</button><div><div style="font-size:18px;font-weight:800">'+esc(s.name)+'</div><div class="muted">'+esc(s.cat)+' · '+esc(s.program)+'</div></div></div>'
+    + '<div class="prog">'+labels.map((l,i) => '<div class="'+(S.step>=i+1?'on':'')+'"><i></i>'+l+'</div>').join('')+'</div></div><div class="body">';
+  if(S.step>1 && !S.expanded){
+    h += '<button class="card" data-act="expand" style="flex-direction:row;align-items:center;gap:12px;padding:14px 16px;text-align:left"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:#D43D1F;display:flex;align-items:center;justify-content:center">'+ICON_CHECK+'</span><span style="flex:1;min-width:0"><span class="lab" style="display:block">STEP 1 · 확인 완료</span><b style="font-size:14px">'+esc(headline)+'</b></span><span class="muted">다시 보기</span></button>';
+  } else {
+    h += '<div class="card'+(S.fresh===1?' new':'')+'"><div class="row"><span class="lab">STEP 1 · 12월 할인 행사</span><span class="muted" style="font-size:11px">2026.12 기준</span></div>'
+      + '<div style="display:flex;flex-direction:column;gap:8px">'+evs+'</div>'
+      + '<div style="border-top:1px solid #EEF0F3;padding-top:14px;display:flex;flex-direction:column;gap:10px"><b style="font-size:14px">내가 받을 수 있는 혜택</b>'
+      + '<div class="tabs" role="tablist" style="grid-template-columns:repeat('+kinds.length+',1fr)">'+kinds.map((k) => '<button class="tab" role="tab" aria-selected="'+(k===tab)+'" data-act="tab" data-id="'+k+'" style="'+(k===tab?'background:#fff;color:'+KIND[k][1]:'')+'">'+k+'</button>').join('')+'</div>'
+      + s.perks.filter((p) => p.k===tab).map((p) => '<div class="perk" style="background:'+KIND[p.k][0]+'"><span class="chip" style="color:'+KIND[p.k][1]+'">'+p.k+'</span><div>'+esc(p.text)+'</div></div>').join('')
+      + '</div>' + (S.step===1 ? '<button class="btn" data-act="next">확인했어요 · 다음</button>' : '') + '</div>';
+  }
+  if(S.step>=2){
+    h += '<div class="card'+(S.fresh===2?' new':'')+'"><span class="lab">STEP 2 · 계정 확인</span><div class="big">'+esc(s.program)+'<br>계정 있으세요?</div><div class="two"><button class="ans'+(S.account==='yes'?' on':'')+'" data-act="yes">네, 있어요</button><button class="ans'+(S.account==='no'?' on':'')+'" data-act="no">아직 없어요</button></div></div>';
+  }
+  if(S.step>=3 && S.account==='yes'){
+    h += '<div class="card dark'+(S.fresh===3?' new':'')+'"><span class="lab">STEP 3 · 결제할 때</span><div class="big">키오스크에서 이렇게 적립하세요</div><div style="font-size:14px;line-height:1.65;color:#D9DCE2">'+esc(s.how)+'</div><div style="padding:12px;border-radius:12px;background:#262A31"><div style="font-size:12px;color:#B9BEC8">쓰는 앱</div><b style="font-size:14px">'+esc(s.stores.join(' · '))+'</b></div></div>';
+  }
+  if(S.step>=3 && S.account==='no'){
+    const steps = [s.app+' 설치', s.program+' 회원가입 (휴대폰 인증)', s.how];
+    h += '<div class="card'+(S.fresh===3?' new':'')+'" style="border:1.5px solid #D43D1F"><span class="lab">STEP 3 · 어디서 가입하나요</span><div class="big">'+esc(s.app)+'에서<br>가입하면 바로 받아요</div>'
+      + steps.map((t,i) => '<div class="step"><b>'+(i+1)+'</b><span style="padding-top:2px">'+esc(t)+'</span></div>').join('')
+      + '<div style="display:flex;flex-direction:column;gap:6px"><span class="muted" style="font-weight:700">설치할 앱 · 사이트 (누르면 플레이스토어 검색)</span>'
+      + s.stores.map((a,i) => '<a class="applink'+(i===0?' first':'')+'" style="text-decoration:none;color:inherit'+(i===0?';color:#fff':'')+'" href="'+(a.includes('사이트')||a.includes('홈페이지') ? 'https://www.google.com/search?q='+encodeURIComponent(a) : 'https://play.google.com/store/search?q='+encodeURIComponent(a.replace(/\(.*?\)/g,'').replace(' 앱',''))+'&c=apps')+'" target="_blank" rel="noopener">'+esc(a)+ICON_DL+'</a>').join('')
+      + '</div></div>';
+  }
+  h += '<div class="foot">2026년 12월 조사 기준 · 혜택은 매장·기간별로 달라질 수 있어요.<br>결제 전 공식 앱에서 한 번 더 확인하세요.</div></div>';
+  return h;
+}
+function render(scrollEnd){
+  const app = document.getElementById('app');
+  app.innerHTML = S.store ? detailHTML() : searchHTML();
+  if(scrollEnd) setTimeout(() => app.scrollTo({top:app.scrollHeight, behavior:'smooth'}), 30);
+  S.fresh = null;
+}
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-act]'); if(!b) return;
+  const a = b.dataset.act, id = b.dataset.id;
+  if(a==='open'){ Object.assign(S,{store:id,step:1,account:null,tab:null,expanded:false,fresh:1}); history.pushState({d:1},''); document.getElementById('app').scrollTo(0,0); render(); }
+  else if(a==='demo'){ const [sid,stp,x] = id.split('|'); const st=+stp; if(!S.store) history.pushState({d:1},''); Object.assign(S,{store:sid,step:st,account:st===3?x:null,tab:st===1?x:null,expanded:false,fresh:st}); document.getElementById('app').scrollTo(0,0); render(st===3); }
+  else if(a==='back'){ history.back(); }
+  else if(a==='cat'){ S.cat=id; render(); }
+  else if(a==='tab'){ S.tab=id; render(); }
+  else if(a==='expand'){ S.expanded=true; render(); }
+  else if(a==='next'){ Object.assign(S,{step:2,expanded:false,fresh:2}); render(true); }
+  else if(a==='yes' || a==='no'){ Object.assign(S,{step:3,account:a,expanded:false,fresh:3}); render(true); }
+});
+document.addEventListener('input', (ev) => {
+  if(ev.target.id==='q'){ S.query = ev.target.value; document.getElementById('list').innerHTML = listHTML(); }
+});
+window.addEventListener('popstate', () => { if(S.store){ Object.assign(S,{store:null,step:1,account:null}); render(); } });
+render();
+</script>
+</body>
+</html>
