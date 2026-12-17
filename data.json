@@ -233,812 +233,928 @@
    "k": "행사",
    "text": "12월 겨울 올영세일 (11.29~12.05 대규모 정기 세일)",
    "start": "2026-11-29",
-   "end": "2026-12-05"
+   "end": "2026-12-05",
+   "row": 2
   },
   {
    "store": "oliveyoung",
    "k": "행사",
    "text": "올리브 데이 (매월 25~27일 멤버십 등급별 추가 할인 쿠폰)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 3
   },
   {
    "store": "oliveyoung",
    "k": "행사",
    "text": "오늘의 특가(오특) & 12월 올영픽 브랜드 기획전",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 4
   },
   {
    "store": "oliveyoung",
    "k": "적립",
    "text": "CJ ONE 포인트 적립 (등급별 0.5~1%)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 5
   },
   {
    "store": "oliveyoung",
    "k": "카드",
    "text": "제휴 신용카드 청구할인 및 간편결제(카카오·네이버페이) 프로모션",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 6
   },
   {
    "store": "oliveyoung",
    "k": "통신사",
    "text": "U+멤버십 등급별 할인/적립(일부 매장)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 7
   },
   {
    "store": "oliveyoung",
    "k": "학생",
    "text": "올리브 Hi-TEEN(만 14~19세) 수능/학생 전용 쿠폰(11.20~12.31)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 8
   },
   {
    "store": "daiso",
    "k": "행사",
    "text": "2026 다이소몰 연말결산 기획전 (12월 시즌·연말 정리 특가)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 9
   },
   {
    "store": "daiso",
    "k": "행사",
    "text": "크리스마스·연말 홈파티 용품 기획전",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 10
   },
   {
    "store": "daiso",
    "k": "행사",
    "text": "12월 <다이소 삼성카드> 리뉴얼 프로모션 & <다이소엔로카> 제휴 이벤트",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 11
   },
   {
    "store": "daiso",
    "k": "적립",
    "text": "다이소 멤버십 포인트 적립 (결제 금액의 0.1%, 온라인몰 등급별 추가 적립)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 12
   },
   {
    "store": "daiso",
    "k": "카드",
    "text": "다이소 삼성카드, 다이소엔로카(롯데카드) 청구할인·캐시백 및 신한·현대카드 포인트 결제",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 13
   },
   {
    "store": "hollys",
    "k": "행사",
    "text": "12월 겨울 딸기 시즌 메뉴 출시 기념 크라운 더블적립 (12.02~12.15)",
    "start": "2026-12-02",
-   "end": "2026-12-15"
+   "end": "2026-12-15",
+   "row": 14
   },
   {
    "store": "hollys",
    "k": "행사",
    "text": "할리스 멤버십 회원을 위한 12월의 선물 이벤트 (12.01~12.31)",
    "start": "2026-12-01",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "row": 15
   },
   {
    "store": "hollys",
    "k": "행사",
    "text": "HOLLYS PASS 구독(월 9,900원, 매일 아메리카노 1잔·할인) 및 콜라보 MD 한정판 판매",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 16
   },
   {
    "store": "hollys",
    "k": "적립",
    "text": "할리스 멤버십 크라운 적립 (제조음료 1잔당 1개, 12개 적립 시 무료 음료 쿠폰)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 17
   },
   {
    "store": "hollys",
    "k": "카드",
    "text": "모빌카드 10% 즉시 할인 및 삼성·현대카드 포인트 차감 결제",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 18
   },
   {
    "store": "gs25",
    "k": "행사",
    "text": "대한민국 대표세일 '초특갓세일' (12월 1+1·2+1 및 생필품 특가)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 19
   },
   {
    "store": "gs25",
    "k": "행사",
    "text": "크리스마스 가성비 케이크 사전예약 & 와인25플러스 12월 이달의 할인 와인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 20
   },
   {
    "store": "gs25",
    "k": "행사",
    "text": "GS ALL 멤버십 인기 품목 특가 & 12월 GS Pay 결제 혜택 모음",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 21
   },
   {
    "store": "gs25",
    "k": "적립",
    "text": "GS ALL 포인트 적립 (기본 0.1%, GS Pay 결제 시 추가 적립)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 22
   },
   {
    "store": "gs25",
    "k": "카드",
    "text": "행사 상품 결제 시 제휴 카드(삼성·신한·KB·우리 등) 즉시 할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 23
   },
   {
    "store": "gs25",
    "k": "통신사",
    "text": "KT 멤버십·U+멤버십 등급별 5~10% 할인 및 T 멤버십 제휴 혜택",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 24
   },
   {
    "store": "cu",
    "k": "행사",
    "text": "15일까지 쓔퍼세일 (12.01~12.15 주요 먹거리·생필품 특가)",
    "start": "2026-12-01",
-   "end": "2026-12-15"
+   "end": "2026-12-15",
+   "row": 25
   },
   {
    "store": "cu",
    "k": "행사",
    "text": "12월 아이스크림 기획전 및 1+1·2+1 월간 행사",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 26
   },
   {
    "store": "cu",
    "k": "행사",
    "text": "12월 연말 와인축제 및 크리스마스 홈파티 기획전",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 27
   },
   {
    "store": "cu",
    "k": "적립",
    "text": "CU 멤버십 포인트 적립 (등급별 0.5~2%)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 28
   },
   {
    "store": "cu",
    "k": "카드",
    "text": "CU Npay카드·제휴 신용카드(삼성·신한·하나 등) 결제 할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 29
   },
   {
    "store": "cu",
    "k": "통신사",
    "text": "T 멤버십 등급별 1,000원당 50~100원 할인/적립",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 30
   },
   {
    "store": "seven",
    "k": "행사",
    "text": "세세세일 (12.01~12.15 진행, 카카오페이 결제 시 10% 추가 할인)",
    "start": "2026-12-01",
-   "end": "2026-12-15"
+   "end": "2026-12-15",
+   "row": 31
   },
   {
    "store": "seven",
    "k": "행사",
    "text": "12월 연말 와인·샴페인 30% 할인 기획전",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 32
   },
   {
    "store": "seven",
    "k": "행사",
    "text": "12월 1+1·2+1 증정 행사 및 크리스마스 시즌 한정 상품 할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 33
   },
   {
    "store": "seven",
    "k": "적립",
    "text": "세븐일레븐 포인트 & L.POINT(엘포인트) 적립 (0.1~0.5%)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 34
   },
   {
    "store": "seven",
    "k": "카드",
    "text": "제휴 카드(롯데·삼성·우리카드 등) 행사 품목 즉시 할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 35
   },
   {
    "store": "seven",
    "k": "통신사",
    "text": "T 멤버십·U+멤버십 등급별 제휴 할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 36
   },
   {
    "store": "starbucks",
    "k": "행사",
    "text": "스타벅스 연말결산, GOODBYE 2026 (12.09~12.22 참여 시 전용 혜택 및 쿠폰 제공)",
    "start": "2026-12-09",
-   "end": "2026-12-22"
+   "end": "2026-12-22",
+   "row": 37
   },
   {
    "store": "starbucks",
    "k": "행사",
    "text": "선착순 별★ 1개 아메리카노 쿠폰 교환 (12.09~12.15) & 원 모어 커피 60% 할인",
    "start": "2026-12-09",
-   "end": "2026-12-15"
+   "end": "2026-12-15",
+   "row": 38
   },
   {
    "store": "starbucks",
    "k": "행사",
    "text": "2026 겨울 e-프리퀀시 (~12.31) 및 제휴카드 12월 혜택",
    "start": null,
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "row": 39
   },
   {
    "store": "starbucks",
    "k": "적립",
    "text": "스타벅스 리워드 별★ 적립 (스타벅스 카드·계좌 간편결제 시 적립)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 40
   },
   {
    "store": "starbucks",
    "k": "카드",
    "text": "스타벅스 신한카드, 삼성카드, 스타트래블 우리카드 12월 청구할인·별 적립",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 41
   },
   {
    "store": "starbucks",
    "k": "통신사",
    "text": "KT 멤버십 사이즈업/아메리카노 무료(VIP), U+ VIP콕, T 우주패스",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 42
   },
   {
    "store": "starbucks",
    "k": "학생",
    "text": "대학생(Campus Buddy) 카카오톡 톡학생증 인증 시 매주 월요일 30% 할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 43
   },
   {
    "store": "mega",
    "k": "행사",
    "text": "12월 메가MGC커피 X 신한 SOL페이 적립 이벤트 (11.30~12.31)",
    "start": "2026-11-30",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "row": 44
   },
   {
    "store": "mega",
    "k": "행사",
    "text": "12월 겨울 시즌 신메뉴 및 세트 할인 프로모션",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 45
   },
   {
    "store": "mega",
    "k": "행사",
    "text": "메가오더 전용 스탬프·쿠폰 이벤트 및 제휴 페이 할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 46
   },
   {
    "store": "mega",
    "k": "적립",
    "text": "메가MGC커피 스탬프 적립 (제조음료 1잔당 1개, 10개 적립 시 아메리카노 무료 쿠폰)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 47
   },
   {
    "store": "mega",
    "k": "카드",
    "text": "신한 SOL페이·슈퍼SOL 오프라인 결제 시 마이신한포인트 적립, 카카오페이·네이버페이 프로모션",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 48
   },
   {
    "store": "twosome",
    "k": "행사",
    "text": "2026 홀리데이 시즌 케이크 사전예약 프로모션 (최대 9천원 쿠폰·제휴 할인 혜택)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 49
   },
   {
    "store": "twosome",
    "k": "행사",
    "text": "홀리데이 케이크 2차 라인업 출시 기념 앱 쿠폰 이벤트 (12.01~)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 50
   },
   {
    "store": "twosome",
    "k": "행사",
    "text": "12월 겨울 시즌 음료·디저트 페어링 할인 및 T 멤버십/현대카드 프로모션",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 51
   },
   {
    "store": "twosome",
    "k": "적립",
    "text": "투썸하트 멤버십 하트 적립 (결제 금액 기준 적립, 등급별 무료 음료 쿠폰)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 52
   },
   {
    "store": "twosome",
    "k": "카드",
    "text": "현대카드 M포인트 사용 및 제휴 신용카드 청구할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 53
   },
   {
    "store": "twosome",
    "k": "통신사",
    "text": "T 멤버십·KT 멤버십·U+멤버십 제휴 할인/적립(프로모션 기간별 운영)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 54
   },
   {
    "store": "ediya",
    "k": "행사",
    "text": "12월 멤버십 등급 할인쿠폰 개편 프로모션 (12.01~ 앱 주문 아메리카노·푸드 할인)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 55
   },
   {
    "store": "ediya",
    "k": "행사",
    "text": "겨울 시즌 음료 및 베이커리·디저트 콤보 할인 이벤트",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 56
   },
   {
    "store": "ediya",
    "k": "행사",
    "text": "12월 제휴 간편결제(카카오·네이버·토스페이) 및 배달앱 프로모션",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 57
   },
   {
    "store": "ediya",
    "k": "적립",
    "text": "이디야 멤버스 스탬프 적립 (제조음료 1잔당 1개, 12개 적립 시 아메리카노 교환권)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 58
   },
   {
    "store": "ediya",
    "k": "카드",
    "text": "제휴 카드 청구할인 및 간편결제 포인트 적립·즉시할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 59
   },
   {
    "store": "ediya",
    "k": "통신사",
    "text": "LG U+ VIP콕 및 제휴 멤버십 쿠폰 혜택",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 60
   },
   {
    "store": "baskin",
    "k": "행사",
    "text": "크리스마스 아이스크림 케이크 사전예약 최대 42% 혜택 (11.19~12.15, 해피오더·배라 앱)",
    "start": "2026-11-19",
-   "end": "2026-12-15"
+   "end": "2026-12-15",
+   "row": 61
   },
   {
    "store": "baskin",
    "k": "행사",
    "text": "12월 이달의 맛(이달의 케이크·음료) 출시 기념 할인 및 31데이 패밀리 사이즈업",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 62
   },
   {
    "store": "baskin",
    "k": "행사",
    "text": "배라 40주년 X 무신사 행운권 이벤트 (11.19~12.15) 및 니키 자이언트베어 굿즈 예약",
    "start": "2026-11-19",
-   "end": "2026-12-15"
+   "end": "2026-12-15",
+   "row": 63
   },
   {
    "store": "baskin",
    "k": "적립",
    "text": "해피포인트 적립 (결제 금액의 0.1~5%, 제휴 행사별 차등)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 64
   },
   {
    "store": "baskin",
    "k": "카드",
    "text": "현대카드 M포인트, 삼성·신한카드 제휴 할인 및 해피페이 혜택",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 65
   },
   {
    "store": "baskin",
    "k": "통신사",
    "text": "T 멤버십 싱글레귤러·파인트 할인/적립, KT·U+ VIP 제휴 쿠폰",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 66
   },
   {
    "store": "paris",
    "k": "행사",
    "text": "2026 홀리데이 케이크 사전예약 최대 30% 혜택 (12.08~12.23, 파바앱 최대 30%·제휴채널 20%)",
    "start": "2026-12-08",
-   "end": "2026-12-23"
+   "end": "2026-12-23",
+   "row": 67
   },
   {
    "store": "paris",
    "k": "행사",
    "text": "12월 파바의 특별한 혜택 (겨울 시즌 신제품 및 베이커리 쿠폰팩)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 68
   },
   {
    "store": "paris",
    "k": "행사",
    "text": "KT 멤버십 달달혜택 (11.30~12.31, 1만원 이상 구매 시 4천원 할인)",
    "start": "2026-11-30",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "row": 69
   },
   {
    "store": "paris",
    "k": "적립",
    "text": "해피포인트 적립 (0.1~5%, 단 통신사 할인과 중복 불가)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 70
   },
   {
    "store": "paris",
    "k": "카드",
    "text": "제휴 신용카드(삼성·신한·우리·현대 등) 결제 시 10~20% 할인 또는 포인트 차감",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 71
   },
   {
    "store": "paris",
    "k": "통신사",
    "text": "T 멤버십·KT 멤버십·U+멤버십 등급별 1,000원당 50~100원 할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 72
   },
   {
    "store": "tous",
    "k": "행사",
    "text": "2026 홀리데이 케이크 사전예약 최대 30% 할인 (11.11~12.22, 픽업 12.18~12.25)",
    "start": "2026-11-11",
-   "end": "2026-12-22"
+   "end": "2026-12-22",
+   "row": 73
   },
   {
    "store": "tous",
    "k": "행사",
    "text": "홀리데이 스트로베리 퀸·블랙 퀸 예약 시 한정판 클리커 2,800원 구매 혜택 (~12.12)",
    "start": null,
-   "end": "2026-12-12"
+   "end": "2026-12-12",
+   "row": 74
   },
   {
    "store": "tous",
    "k": "행사",
    "text": "30만원 이상 단체 구매 5% 추가 할인 (~12.18) 및 매월 18일 SKT T day 혜택",
    "start": null,
-   "end": "2026-12-18"
+   "end": "2026-12-18",
+   "row": 75
   },
   {
    "store": "tous",
    "k": "적립",
    "text": "CJ ONE 포인트 적립 (0.5%, 통신사 할인과 중복 적용 불가)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 76
   },
   {
    "store": "tous",
    "k": "카드",
    "text": "현대카드 M포인트 50% 사용, 삼성·신한·하나카드 제휴 할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 77
   },
   {
    "store": "tous",
    "k": "통신사",
    "text": "T 멤버십·KT 멤버십·U+멤버십 등급별 5~15% 할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 78
   },
   {
    "store": "cgv",
    "k": "행사",
    "text": "2026 영화관람 6천원 할인권 2차 자동 지급 (온라인 회원 쿠폰함 선착순 사용)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 79
   },
   {
    "store": "cgv",
    "k": "행사",
    "text": "12월 문화가 있는 날 할인 (12.09 & 12.30, 17~21시 2D 영화 1만원·할인권 중복 시 최저 1천원)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 80
   },
   {
    "store": "cgv",
    "k": "행사",
    "text": "연말 블록버스터 개봉 기념 매점 콤보 할인 및 무비패스 특가전",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 81
   },
   {
    "store": "cgv",
    "k": "적립",
    "text": "CJ ONE 포인트 적립 (유료 결제 금액의 3~5%, VIP 등급별 차등)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 82
   },
   {
    "store": "cgv",
    "k": "카드",
    "text": "영화 할인 특화 신용카드(현대·삼성·신한·KB국민 등) 3,000~6,000원 즉시·청구할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 83
   },
   {
    "store": "cgv",
    "k": "통신사",
    "text": "T 멤버십·KT 멤버십·U+멤버십 무료 예매(VIP) 또는 1,000~4,000원 할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 84
   },
   {
    "store": "cgv",
    "k": "학생",
    "text": "청소년(만 13~18세) 상시 우대 관람가 및 수능 수험생 특별 할인 프로모션",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 85
   },
   {
    "store": "lottecinema",
    "k": "행사",
    "text": "2026 영화관람 6천원 할인권 2차 자동 지급 (쿠폰함 지급, 조조·문화의 날 중복 가능)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 86
   },
   {
    "store": "lottecinema",
    "k": "행사",
    "text": "12월 문화가 있는 날 (12.09 & 12.30, 17~21시 일반 2D 성인 1만원·청소년 8천원)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 87
   },
   {
    "store": "lottecinema",
    "k": "행사",
    "text": "12월 연말 무비싸다구 선착순 쿠폰 및 스위트샵 팝콘·음료 할인 프로모션",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 88
   },
   {
    "store": "lottecinema",
    "k": "적립",
    "text": "L.POINT(엘포인트) 적립 (결제 금액의 0.1~0.5% 및 VIP 승급 금액 누적)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 89
   },
   {
    "store": "lottecinema",
    "k": "카드",
    "text": "롯데·삼성·신한·현대카드 제휴 영화 할인 (현장/온라인 예매 시 최대 5,000원 할인)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 90
   },
   {
    "store": "lottecinema",
    "k": "통신사",
    "text": "KT 멤버십·U+멤버십 영화 예매 할인 및 VIP 무료 예매",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 91
   },
   {
    "store": "lottecinema",
    "k": "학생",
    "text": "청소년(만 13~18세) 우대 요금 및 수험생·학생증 인증 콤보/티켓 할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 92
   },
   {
    "store": "megabox",
    "k": "행사",
    "text": "2026 영화관람 6천원 할인권 2차 자동 지급 (온라인 회원 쿠폰함 지급, 최소 부담 1천원)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 93
   },
   {
    "store": "megabox",
    "k": "행사",
    "text": "12월 문화가 있는 날 (12.09 & 12.30, 17~21시 2D 영화 성인 1만원·청소년 8천원)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 94
   },
   {
    "store": "megabox",
    "k": "행사",
    "text": "12월 메가박스 빵원티켓 플러스 및 겨울 시즌 굿즈·오리지널 티켓 증정 이벤트",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 95
   },
   {
    "store": "megabox",
    "k": "적립",
    "text": "메가박스 멤버십 포인트 적립 (티켓 결제 금액의 5~10%, 매점 2%)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 96
   },
   {
    "store": "megabox",
    "k": "카드",
    "text": "제휴 신용카드(중앙·신한·삼성·현대·우리카드 등) 예매 할인 및 포인트 결제",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 97
   },
   {
    "store": "megabox",
    "k": "통신사",
    "text": "T 멤버십·KT 멤버십·U+멤버십 예매 할인 및 VIP 무료 관람",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 98
   },
   {
    "store": "megabox",
    "k": "학생",
    "text": "청소년(만 13~18세) 우대 관람가 및 10대·수험생 전용 쿠폰팩",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 99
   },
   {
    "store": "lotteria",
    "k": "행사",
    "text": "12월 새우 베이컨2 콤보팩 30% 할인 프로모션",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 100
   },
   {
    "store": "lotteria",
    "k": "행사",
    "text": "12월 롯데잇츠 회원 전용 더블 데리버거 콤보 할인 및 쿠폰팩",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 101
   },
   {
    "store": "lotteria",
    "k": "행사",
    "text": "한정판 키캡 키링 굿즈 프로모션 및 리아데이(매월 특정일 인기 버거 할인)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 102
   },
   {
    "store": "lotteria",
    "k": "적립",
    "text": "L.POINT(엘포인트) 적립 (결제 금액의 0.1~0.5%) & 롯데잇츠 잇츠마일 적립",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 103
   },
   {
    "store": "lotteria",
    "k": "카드",
    "text": "롯데카드·삼성카드·현대카드 M포인트 사용 및 제휴 페이 할인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 104
   },
   {
    "store": "lotteria",
    "k": "통신사",
    "text": "T 멤버십·KT 멤버십·U+멤버십 제휴 할인 쿠폰(프로모션별 운영)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 105
   },
   {
    "store": "mcd",
    "k": "행사",
    "text": "연말연시 시즌 한정 메뉴 '행운버거' 출시 및 구매 시 1개당 100원 기부 캠페인",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 106
   },
   {
    "store": "mcd",
    "k": "행사",
    "text": "맥도날드 앱 12월 매일 1회 전용 할인 쿠폰팩 (빅맥·맥스파이시·맥모닝·디저트 할인)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 107
   },
   {
    "store": "mcd",
    "k": "행사",
    "text": "해피 스낵(Happy Snack) 겨울 시즌 인기 스낵·음료 하루 종일 할인가 제공",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 108
   },
   {
    "store": "mcd",
    "k": "적립",
    "text": "마이 맥도날드 리워드 포인트 적립 (결제 금액 100원당 5포인트 적립, 메뉴 교환)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 109
   },
   {
    "store": "mcd",
    "k": "카드",
    "text": "신한·삼성·KB국민카드 및 카카오페이·토스페이 결제 할인 프로모션",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 110
   },
   {
    "store": "mcd",
    "k": "학생",
    "text": "맥도날드 앱 전용 스낵·버거 할인 쿠폰으로 학생·1인 가성비 이용 가능",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 111
   },
   {
    "store": "bk",
    "k": "행사",
    "text": "26년 12월 와퍼주니어(와주) 2,900원 특가 프로모션",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 112
   },
   {
    "store": "bk",
    "k": "행사",
    "text": "26년 12월 딜리버리 전용 메뉴 할인 및 2팩·세트 할인 이벤트",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 113
   },
   {
    "store": "bk",
    "k": "행사",
    "text": "버거킹 앱 12월 주간 쿠폰팩 (와퍼·불고기와퍼·사이드 1+1 및 최대 40% 할인)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 114
   },
   {
    "store": "bk",
    "k": "적립",
    "text": "버거킹 멤버십 스탬프/포인트 적립 (등급별 웰컴·생일·무료 세트 쿠폰 제공)",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 115
   },
   {
    "store": "bk",
    "k": "카드",
    "text": "카카오페이·네이버페이·페이코 및 제휴 카드 청구할인 프로모션",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 116
   },
   {
    "store": "bk",
    "k": "학생",
    "text": "버거킹 앱 쿠폰(1+1, 단품 가격 세트업) 상시 제공으로 학생 할인 효과",
    "start": null,
-   "end": null
+   "end": null,
+   "row": 117
   }
  ]
 }
