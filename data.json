@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-21",
  "stores": [
   {
    "id": "oliveyoung",
@@ -228,14 +228,6 @@
   }
  ],
  "benefits": [
-  {
-   "store": "oliveyoung",
-   "k": "행사",
-   "text": "12월 겨울 올영세일 (11.29~12.05 대규모 정기 세일)",
-   "start": "2026-11-29",
-   "end": "2026-12-05",
-   "row": 2
-  },
   {
    "store": "oliveyoung",
    "k": "행사",
